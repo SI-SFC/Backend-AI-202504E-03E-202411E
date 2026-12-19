@@ -35,6 +35,35 @@ app.post("/students",async(req,res)=>{
     res.json({message:"Student Added Successfully",student})
 })
 
+app.get("/students/:id", async (req,res)=>{
+    const student = await StudentModel.findById(req.params.id);
+    if(!student){
+        res.status(404).json({message: "Student Not Found"})
+    }
+    res.json(student)
+})
+
+app.delete("/students/:id", async (req,res)=>{
+    const deletedStudent = await StudentModel.findByIdAndDelete(req.params.id);
+    if(!deletedStudent){
+        res.status(404).json({message:"Student Not Found"})
+    }
+    res.json({message:"Student Deleted Successfully",deletedStudent})
+})
+
+app.put("/students/:id", async (req,res)=>{
+    const NewStudent = {
+        Name: req.body.Name,
+        Age: req.body.Age,
+        City: req.body.City
+    }
+    const student = await StudentModel.findByIdAndUpdate(req.params.id,NewStudent);
+    if(!student){
+        res.status(404).json({message: "Student Not Found"})
+    }
+    res.json({message:"Student Updated Successfully",NewStudent})
+})
+
 dbconnection()
 
 app.listen(5000,()=>{
