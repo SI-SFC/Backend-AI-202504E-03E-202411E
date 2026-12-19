@@ -4,6 +4,8 @@ import mongoose from 'mongoose';
 
 const app = express();
 
+app.use(express.json());
+
 const studentschema = mongoose.Schema({
     Name: String,
     Age: Number,
